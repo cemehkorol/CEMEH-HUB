@@ -8,19 +8,25 @@ end
 
 local base = "https://raw.githubusercontent.com/cemehkorol/CEMEH_HUB/refs/heads/main/"
 
+print("CEMEH HUB PlaceId:", game.PlaceId)
+
 local url = base .. "modules/" .. game.PlaceId .. ".lua"
+
+print("Loading module:", url)
 
 local success, err = pcall(function()
     local source = game:HttpGet(url)
-    local fn, compileError = loadstring(source)
 
+    assert(source and #source > 0, "Module is empty")
+
+    local fn, compileError = loadstring(source)
     assert(fn, compileError)
 
-    shared.CemehLoaded = true
     fn()
+    shared.CemehLoaded = true
 end)
 
 if not success then
     shared.CemehLoaded = nil
-    warn("CEMEH HUB: " .. tostring(err))
+    warn("CEMEH HUB ERROR: " .. tostring(err))
 end
