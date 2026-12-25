@@ -1,3 +1,1 @@
-loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/cemehkorol/CEMEH_HUB/refs/heads/main/main.lua"
-))()
+loadstring(game:HttpGet(("https://raw.githubusercontent.com/cemehkorol/CEMEH_HUB/refs/heads/main/main.lua"))()
