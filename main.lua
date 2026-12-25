@@ -2,7 +2,7 @@ if not game:IsLoaded() then
     game.Loaded:Wait()
 end
 
-if shared.VertexLoaded then
+if shared.CemehLoaded then
     return
 end
 
@@ -16,11 +16,11 @@ local success, err = pcall(function()
 
     assert(fn, compileError)
 
-    shared.VertexLoaded = true
+    shared.CemehLoaded = true
     fn()
 end)
 
 if not success then
-    shared.VertexLoaded = nil
+    shared.CemehLoaded = nil
     warn("CEMEH HUB: " .. tostring(err))
 end
